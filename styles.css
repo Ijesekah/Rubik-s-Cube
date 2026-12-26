@@ -4,3 +4,30 @@ body{
     background: #111;
     font-family: sans-serif                                                     ;
 }
+#buttons {
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    z-index: 10;
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+button {
+    padding: 14px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(to bottom, #7be495 0%, #2ecc71 45%, #1faa4d 55%, #178a3c 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 3px 6px
+    rgba(0, 0, 0, 0.4);
+}
+
+button:active{
+    background: linear-gradient(to bottom, #1faa4d 0%, #178a3c 100%);
+    box-shadow: inset 0 2px 4px rgba(0, 0,0 0.3);
+    transform: translateY(1px);
+}

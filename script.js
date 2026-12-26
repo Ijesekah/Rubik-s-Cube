@@ -49,6 +49,37 @@ for (let x= -1; x <= 1; x++) {
  }
 }
 
+let isMoving = false;
+let primeMode = false;
+
+window.togglePrime = function() {
+    primeMode = !primeMode;
+    document.getElementById('prime').style.background = primeMode ?
+    'orange' : '';
+};
+
+window.move = function(face) {
+    if (isMoving) return;
+    isMoving = true;
+
+    const moves = {
+        R: { axis: 'x', layer: 1 , dir: -1},
+        L: { axis: 'x', layer: -1, dir: 1},
+        U: { axis: 'y', layer: 1, dir: -1},
+        D: { axis: 'y', layer: -1, dir: 1},
+        F: { axis: 'z', layer: 1, dir: -1},
+        B: { axis: 'z', layer: -1, dir: 1}
+    };
+
+    let { axis, layer, dir } = moves[face];
+    if (primeMode) {
+        dir *= -1;
+        primeMode = false;
+        document.getElementById('prime').style.background = '';
+    }
+
+    const selected = cubies.filter()
+}
 function animate() {
     requestAnimationFrame(animate);
     controls.update();

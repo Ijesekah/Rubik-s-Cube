@@ -78,8 +78,34 @@ window.move = function(face) {
         document.getElementById('prime').style.background = '';
     }
 
-    const selected = cubies.filter()
-}
+    const selected = cubies.filter(c => Math.round(c.position[axis]) === layer);
+
+    const pivot = new THREE.Group();
+    scene.add(pivot);
+    selected.forEach(c => pivot.attach(c));
+
+    let angle = 0;
+    const target = dir * Math.PI / 2;
+    const step = target / 15;
+
+    function turn() {
+        if (Math.abs(angle) < Math.abs(target)) {
+            requestAnimationFrame(turn);
+        } else {
+            pivot.rotation[axis] = target;
+            pivot.updateMatrixWorld();
+            selected.forEach(c => {
+                cubeGroup.attach(c);
+                c.position.x = Math.round(c.position.x);
+                c.position.y = Math.round(c.position.y);
+                c.position.z = Math.round(c.position.z);
+            });
+            scene.remove(pivot);
+            isMoving = false;
+        }
+    }
+    turn();
+};
 function animate() {
     requestAnimationFrame(animate);
     controls.update();

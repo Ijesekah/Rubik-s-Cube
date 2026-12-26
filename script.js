@@ -3,7 +3,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 const scene = new THREE.Scene();
 
-const camera = new THREE.PersprctiveCamera(45, innerWidth / innerHeight, 0.1, 100);
+const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.1, 100);
 camera.position.set(5, 5, 7);
 
 const renderer = new THREE.WebGLRenderer({ antialias: true });
@@ -14,7 +14,7 @@ const controls = new OrbitControls(camera, renderer.domElement);
 
 const COLORS = {
     right: 0xff0000,   //red
-    left: 0xff800,     //orange
+    left: 0xff8000,     //orange
     top: 0xffffff,     //white
     bottom: 0xffff00, //yellow
     front: 0x00cc00,  //green
@@ -22,7 +22,7 @@ const COLORS = {
     inside: 0x111111   //black 
 };
 
-const mat = (color) =>new THREE.MeshBBasicMaterial({color});
+const mat = (color) =>new THREE.MeshBasicMaterial({color});
 
 const cubeGroup = new THREE.Group(); 
 scene.add(cubeGroup);
@@ -44,12 +44,10 @@ for (let x= -1; x <= 1; x++) {
     );
     cubie.position.set(x, y, z);
     cubeGroup.add(cubie);
-    cubie.push(cubie)
+    cubies.push(cubie)
    }
  }
 }
-
-scene.add(box);
 
 function animate() {
     requestAnimationFrame(animate);

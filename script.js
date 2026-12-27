@@ -127,6 +127,18 @@ window.undo = function() {
     recording = true;
 };
 
+
+window.reverseAll = function() {
+    let timer = setInterval(function() {
+        if (isMoving) return;
+        if (history.length === 0) {
+            clearInterval(timer);
+            stopTimer();
+            return;
+        }
+        undo();
+    }, 300)
+};
 function animate() {
     requestAnimationFrame(animate);
     controls.update();

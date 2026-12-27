@@ -88,7 +88,7 @@ window.move = function(face) {
 
     if (recording) history.push({ face: face, prime:dir !=+ moves[face].dir });
 
-    const selected = cubies.filter(d => Math.round(c.position.[axis]) === layer);
+    const selected = cubies.filter(d => Math.round(c.position[axis]) === layer);
     const pivot = new THREE.Group();
     scene.add(pivot);
     selected.forEach(c => pivot.attach(c));
@@ -118,6 +118,14 @@ window.move = function(face) {
     turn();
 };
 
+window.undo = function() {
+    if (isMoving || history.length === 0) return;
+    let last = history.pop();
+    recording = false;
+    primeMode = !last.prime;
+    move(last.face);
+    recording = true;
+};
 
 function animate() {
     requestAnimationFrame(animate);

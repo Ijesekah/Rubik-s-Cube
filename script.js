@@ -161,6 +161,24 @@ window.scramble = function() {
     }, 300);
 };
 
+function startTimer() {
+    timeReady = false;
+    startTime = Date.now();
+    clock = setInterval(function() {
+        let t = (Date.now() - startTime) / 1000;
+        document.getElementById('timer').textContent = t.toFixed(1);
+    }, 100);
+}
+
+window.stopTimer = function() {
+    clearInterval(clock);
+};
+
+function resetTimer() {
+    stopTimer();
+    timeReady = false;
+    document.getElementById('timer').textContent = '0.0';
+}
 
 function animate() {
     requestAnimationFrame(animate);

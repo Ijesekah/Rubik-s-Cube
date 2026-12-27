@@ -89,6 +89,8 @@ window.move = function(face) {
     const step = target / 15;
 
     function turn() {
+        pivot.rotation[axis] += step;
+        angle += step;
         if (Math.abs(angle) < Math.abs(target)) {
             requestAnimationFrame(turn);
         } else {

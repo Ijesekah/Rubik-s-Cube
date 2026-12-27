@@ -139,9 +139,38 @@ window.reverseAll = function() {
         undo();
     }, 300)
 };
+
+window.scramble = function() {
+    if (isMoving) return;
+    resetTimer();
+    let count = 0;
+    let last = '';
+    let faces = ['R', 'U', 'F', 'L', 'D','B'];
+    let t = setInterval(function() {
+        if (isMoving) return;
+        if (count >= 20) {
+            clearInterval(t);
+            timeReady = true;
+            return;
+        }
+        let face;
+        do {
+            face = faces[Math.floor(Math.random() *6)];
+        } while (face === last);
+        count++;
+    }, 300);
+};
+
+
 function animate() {
     requestAnimationFrame(animate);
     controls.update();
     renderer.render(scene, camera);
 }
 animate();
+
+window.addEventListener('resize', function() {
+    camera.aspect =window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+});

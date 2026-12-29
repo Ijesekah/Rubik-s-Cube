@@ -229,8 +229,8 @@ window.addEventListener('pointermove', function(e){
     const dir = axisVec[axis] > 0 ? 1 : -1;
     const faceMap = {x:{'1':'R','0':'M','-1':'L'},
      y:{'1':'U','0':'E','-1':'D'},
-      z:{'1':'F','0':'s','-1':'B'}};
-    const baseDirs = {R:-1, M:1, L:1, U:-1, D:1, F:-1, S:-1, B:1};
+      z:{'1':'F','0':'S','-1':'B'}};
+    const baseDirs = {R:-1, M:1, L:1, U:-1, E:1, D:1, F:-1, S:-1, B:1};
     const face = faceMap[axis][layer];
     primeMode = (dir !== baseDirs[face]);
     move(face); 

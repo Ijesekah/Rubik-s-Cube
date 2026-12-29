@@ -4,10 +4,24 @@ body{
     background: #111;
     font-family: sans-serif                                                     ;
 }
-#buttons {
+#topbar {
     position: fixed;
-    top: 10px;
-    left: 10px;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 24px;
+    z-index: 10;
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+}
+#buttons {
+    left: 50%;
+    bottom: 14px;
+    transform: translateX(-50px);
+    justify-content: center;
+    width: 95%;
     z-index: 10;
     display: flex;
     gap: 6px;

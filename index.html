@@ -14,6 +14,11 @@
         </script>
     </head>
     <body>
+
+        <div>
+            <div id="timer" onclick="stopTimer()">0.0</div>
+            <div id="moves">Moves: 0</div>
+        </div>
         <div id="buttons">
             <button id="prime" onclick="togglePrime()">'</button>
             <button onclick="move('R')">R</button>
@@ -25,7 +30,6 @@
             <button onclick="undo()">Undo</button>
             <button onclick="reverseAll()">Reverse</button>
             <button onclick="scramble()">Scramble</button>
-            <div id="timer" onclick="stopTimer()">0.0</div>
         </div>
         <script type="module" src="script.js"></script>
     </body>

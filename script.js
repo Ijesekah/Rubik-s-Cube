@@ -81,7 +81,10 @@ window.move = function(face) {
         U: { axis: 'y', layer: 1, dir: -1},
         D: { axis: 'y', layer: -1, dir: 1},
         F: { axis: 'z', layer: 1, dir: -1},
-        B: { axis: 'z', layer: -1, dir: 1}
+        B: { axis: 'z', layer: -1, dir: 1},
+        M: { axis: 'x', layer: 0, dir: 1},
+        E: { axis: 'y', layer: 0, dir: 1},
+        S: { axis: 'z', layer:0, dir: -1}
     };
 
     let axis = moves[face].axis;
@@ -223,10 +226,11 @@ window.addEventListener('pointermove', function(e){
     const comps = {x:Math.abs(axisVec.x), y:Math.abs(axisVec.y),z:Math.abs(axisVec.z)};
     const axis = Object.keys(comps).reduce((a, b) => comps[a] > comps[b] ? a : b);
     const layer = Math.round(dragInfo.cubie.position[axis]);
-    if  (layer === 0) return;
     const dir = axisVec[axis] > 0 ? 1 : -1;
-    const faceMap = {x:{'1':'R','-1':'L'}, y:{'1':'U', '-1':'D'}, z:{'1':'F', '-1':'B'}};
-    const baseDirs = {R:-1, L:1, U:-1, D:1, F:-1, B:1};
+    const faceMap = {x:{'1':'R','0':'M','-1':'L'},
+     y:{'1':'U','0':'E','-1':'D'},
+      z:{'1':'F','0':'s','-1':'B'}};
+    const baseDirs = {R:-1, M:1, L:1, U:-1, D:1, F:-1, S:-1, B:1};
     const face = faceMap[axis][layer];
     primeMode = (dir !== baseDirs[face]);
     move(face); 

@@ -193,7 +193,7 @@ window.stopTimer = function() {
 function resetTimer() {
     stopTimer();
     timeReady = false;
-    document.getElementById('timer').textContent = '0.0';
+    document.getElementById('timer').textContent = 'Time: 0.0';
 }
 const raycaster = new THREE.Raycaster();
 let dragInfo = null;

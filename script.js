@@ -54,8 +54,8 @@ let primeMode = false;
 let history = [];
 let recording = true;
 let timeReady = false;
-let startTime;
-let clock;
+let startTime = null, timeInterval = null;
+let moveCount = 0;
 
 window.togglePrime = function() {
     primeMode = !primeMode;
@@ -66,6 +66,14 @@ window.togglePrime = function() {
 window.move = function(face) {
     if (isMoving) return;
     isMoving = true;
+    if (timeReady || startTime) {
+        moveCount++;
+        document.getElementById('moves').textContent = 'Moves: ' +  moveCount;
+    }
+    if (timeReady) {
+        startTimer();
+        timeReady = false;
+    }
 
     const moves = {
         R: { axis: 'x', layer: 1 , dir: -1},
@@ -88,7 +96,7 @@ window.move = function(face) {
 
     if (recording) history.push({ face: face, prime:dir !=+ moves[face].dir });
 
-    const selected = cubies.filter(d => Math.round(c.position[axis]) === layer);
+    const selected = cubies.filter(c => Math.round(c.position[axis]) === layer);
     const pivot = new THREE.Group();
     scene.add(pivot);
     selected.forEach(c => pivot.attach(c));
@@ -157,6 +165,8 @@ window.scramble = function() {
         do {
             face = faces[Math.floor(Math.random() *6)];
         } while (face === last);
+        move (face);
+        last = face;
         count++;
     }, 300);
 };
@@ -179,7 +189,22 @@ function resetTimer() {
     timeReady = false;
     document.getElementById('timer').textContent = '0.0';
 }
-
+const raycaster = new THREE.Raycaster();
+let dragInfo = null;
+renderer.domElement.addEventListener('pointerdown', function(e){
+    const mouse = new THREE.Vector2(
+        (e.clientX/innerWidth)*2-1, -(e.clientY/innerHeight)*2+1);
+        raycaster.setFromCamera(mouse, camera);
+        const hit = raycaster.intersectObject(cubies)[0];
+        if (!hit) return;
+        const normal = 
+        hit.face.normal.clone().transformDirection(hit.object.matrixWorld);
+        normal.x = Math.round(normal.x);
+        normal.y = Math.round(normal.y);
+        normal.z = Math.round(normal.z);
+        dragInfo = { cubie:hit.object}
+    )
+})
 function animate() {
     requestAnimationFrame(animate);
     controls.update();

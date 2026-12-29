@@ -202,9 +202,38 @@ renderer.domElement.addEventListener('pointerdown', function(e){
         normal.x = Math.round(normal.x);
         normal.y = Math.round(normal.y);
         normal.z = Math.round(normal.z);
-        dragInfo = { cubie:hit.object}
-    )
-})
+        dragInfo = { cubie:hit.object, normal:normal, startX:e.clientX, startY:e.clientY, done:false };
+        controls.enabled = false;
+});
+
+window.addEventListener('pointermove', function(e){
+    if (dragInfo || dragInfo.done) return;
+    const dx = e.clientX - dragInfo.startX;
+    const dy = e.clientY - dragInfo.startY;
+    if (Math.abs(dx) < 25 && Math.abs(dy) < 25) return;
+    dragInfo.done = true;
+    const right = new
+    THREE.Vector3().setFromMatrixColumn(camera.matrix, 0);
+    const up = new THREE.Vector3().setFromMatrixColumn(camera.matrix,1);
+    const drag3D = right.multiplyScalar(dx).add(up.multiplyScalar(- dy)).normalize();
+    const axisVec = new THREE.Vector3().crossVectors(dragInfo.normal,drag3D);
+    const comps = {x:Math.abs(axisVec.x), y:Math.abs(axisVec.y),z:Math.abs(axisVec.z)};
+    const axis = Object.keys(comps).reduce((a, b) => comps[a] > comps[b] ? a : b);
+    const layer = Math.round(dragInfo.cubie.position[axis]);
+    if  (layer === 0) return;
+    const dir = axisVec[axis] > 0 ? 1 : -1;
+    const faceMap = {x:{'1':'R','-1':'L'}, y:{'1':'U', '-1':'D'}, z:{'1':'F', '-1':'B'}};
+    const baseDirs = {R:-1, L:1, U:-1, D:1, F:-1, B:1};
+    const face = faceMap[axis][layer];
+    primeMode = (dir !== baseDirs[face]);
+    move(face); 
+});
+
+window.addEventListener('pointerup', function() {
+    dragInfo = null;
+    controls.enabled = true;
+});
+
 function animate() {
     requestAnimationFrame(animate);
     controls.update();

@@ -54,7 +54,7 @@ let primeMode = false;
 let history = [];
 let recording = true;
 let timeReady = false;
-let startTime = null, timeInterval = null;
+let startTime = null, clock = null;
 let moveCount = 0;
 
 window.togglePrime = function() {
@@ -151,6 +151,8 @@ window.reverseAll = function() {
 window.scramble = function() {
     if (isMoving) return;
     resetTimer();
+    moveCount = 0;
+    document.getElementById('moves').textContent ='Moves: 0;'
     let count = 0;
     let last = '';
     let faces = ['R', 'U', 'F', 'L', 'D','B'];
@@ -182,6 +184,7 @@ function startTimer() {
 
 window.stopTimer = function() {
     clearInterval(clock);
+    startTime = null;
 };
 
 function resetTimer() {
@@ -195,7 +198,7 @@ renderer.domElement.addEventListener('pointerdown', function(e){
     const mouse = new THREE.Vector2(
         (e.clientX/innerWidth)*2-1, -(e.clientY/innerHeight)*2+1);
         raycaster.setFromCamera(mouse, camera);
-        const hit = raycaster.intersectObject(cubies)[0];
+        const hit = raycaster.intersectObjects(cubies)[0];
         if (!hit) return;
         const normal = 
         hit.face.normal.clone().transformDirection(hit.object.matrixWorld);
@@ -207,7 +210,7 @@ renderer.domElement.addEventListener('pointerdown', function(e){
 });
 
 window.addEventListener('pointermove', function(e){
-    if (dragInfo || dragInfo.done) return;
+    if (!dragInfo || dragInfo.done) return;
     const dx = e.clientX - dragInfo.startX;
     const dy = e.clientY - dragInfo.startY;
     if (Math.abs(dx) < 25 && Math.abs(dy) < 25) return;
